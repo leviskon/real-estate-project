@@ -1,0 +1,529 @@
+<template>
+    <div>
+        <div class="cl_head">
+            <label><h2>Участок</h2></label>
+        </div>
+        <div class="cl_content cl_content_double" >
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input type="number" min="0.00" step="0.01" v-model="item.plotArea" required>
+                        <span class="omrs-input-label">Площадь участка(в сотках)</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <label for="comms" class="omrs-input-label">Коммуникации:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="comms"
+                    v-model="item.communicationIds"
+                    :options="communications" 
+                    track-by="id" label="name"  
+                    :searchable="true"
+                    selectLabel=""
+                    selectedLabel="Выбрано"
+                    :multiple="true"
+                    deselectLabel="Нажмите чтобы удалить" 
+                    :close-on-select="false" 
+                    :clear-on-select="false"
+                    placeholder="Выберите коммуникации">
+                        <template slot="singleLabel" slot-scope="{ comm }">
+                            {{ comm.name }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <label for="docm" class="omrs-input-label">Документ:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="docm"
+                    v-model="item.documentType"
+                    :options="documentTypes" 
+                    track-by="value" label="name"  :searchable="true" :close-on-select="true" 
+                    selectLabel=""
+                    selectedLabel="Выбрано"
+                    deselectLabel="Нажмите чтобы удалить"
+                    placeholder="Выберите вид документа">
+                        <template slot="singleLabel" slot-scope="{ doc }">
+                            {{ doc.name }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <label for="dltype" class="omrs-input-label">Тип сделки:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="dltype"
+                    v-model="item.dealType"
+                    :options="dealTypes" 
+                    track-by="value" label="name"  :searchable="true" :close-on-select="true" 
+                    selectLabel=""
+                    selectedLabel="Выбрано"
+                    deselectLabel="Нажмите чтобы удалить"
+                    placeholder="Выберите тип сделки">
+                        <template slot="singleLabel" slot-scope="{ dl }">
+                            {{ dl.name }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <label for="sta" class="omrs-input-label">Статус:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="sta"
+                    v-model="item.status"
+                    :options="statusList" 
+                    track-by="value" label="name"  :searchable="true" :close-on-select="true" 
+                    selectLabel=""
+                    selectedLabel="Выбрано"
+                    deselectLabel="Нажмите чтобы удалить"
+                    placeholder="Выберите статус">
+                        <template slot="singleLabel" slot-scope="{ ss }">
+                            {{ ss.name }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <label for="tp" class="omrs-input-label">Тип предложения:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="tp"
+                    v-model="item.offerType"
+                    :options="offerTypes" 
+                    track-by="value" label="name"  :searchable="true" :close-on-select="true" 
+                    selectLabel=""
+                    selectedLabel="Выбрано"
+                    deselectLabel="Нажмите чтобы удалить"
+                    placeholder="Выберите">
+                        <template slot="singleLabel" slot-scope="{ tpp }">
+                            {{ tpp.name }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input type="number" min="0.00" step="0.01" v-model="item.price" required>
+                        <span class="omrs-input-label">Цена($)</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input type="number" min="0.00" step="0.01" v-model="item.handPrice" required>
+                        <span class="omrs-input-label">Цена на руку($)</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <label for="pay" class="omrs-input-label">Оплата:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="pay"
+                    v-model="item.paymentType"
+                    :options="paymentTypes" 
+                    track-by="value" label="name"  :searchable="true" :close-on-select="true" 
+                    selectLabel=""
+                    selectedLabel="Выбрано"
+                    deselectLabel="Нажмите чтобы удалить"
+                    placeholder="Выберите вип оплаты">
+                        <template slot="singleLabel" slot-scope="{ pmnt }">
+                            {{ pmnt.name }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+            
+            <div class="cl_content_item">
+                <label for="dis" class="omrs-input-label">Район:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="dis"
+                    v-model="item.subDistrictId"
+                    :options="districts"
+                    group-values="subDistrictDTOS"
+                    group-label="name"
+                    label="name"
+                    track-by="id"
+                    :searchable="true" 
+                    :close-on-select="true" 
+                    selectLabel=""
+                    selectedLabel=""
+                    deselectLabel="Нажмите чтобы удалить район"
+                    deselectGroupLabel=""
+                    placeholder="Выберите район">
+                        <template slot="singleLabel" slot-scope="{ serie2 }">
+                            {{ serie2.districtName }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input v-model="item.address"/>
+                        <span class="omrs-input-label">Адрес</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input v-model="item.note"/>
+                        <span class="omrs-input-label">Примечание</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input v-model="item.ownerFullName"/>
+                        <span class="omrs-input-label">ФИО хозяина</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input v-model="item.ownerPhone"/>
+                        <span class="omrs-input-label">Номер тел. хозяина</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_item">
+                <div class="omrs-input-group omrs-input-group-w">
+                    <label class="omrs-input-underlined">
+                        <input v-model="item.ownerAdditionalPhone"/>
+                        <span class="omrs-input-label">Доп. номер тел. хозяина</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_spec_d">
+                <div class="omrs-input-group" style="width: 95%;">
+                    <label class="omrs-input-underlined">
+                        <textarea style="height: 18vw;" v-model="item.description" required></textarea>
+                        <span class="omrs-input-label">Описание</span>
+                    </label>
+                </div>
+            </div>
+            <div class="cl_content_spec_d" v-if="(this.$store.getters.getRole === 'ADMIN') || (this.$store.getters.getRole === 'HEAD' && isCreateProp === false)">
+                <label for="tp" class="omrs-input-label">Выберите агента:</label>
+                <div class="cl_mlselect">
+                    <multiselect
+                    id="tp"
+                    v-model="item.realtorId"
+                    :options="agents" 
+                    track-by="id" label="fullName"  :searchable="true" :close-on-select="true" 
+                    selectLabel=""
+                    selectedLabel="Выбрано"
+                    deselectLabel="Нажмите чтобы удалить"
+                    placeholder="Выберите">
+                        <template slot="singleLabel" slot-scope="{ usr }">
+                            {{ usr.name }}
+                        </template>
+                        <template v-slot:noResult><span>Ничего не найдено</span></template>
+                        <template v-slot:noOptions><span>Ничего не найдено</span></template>
+                    </multiselect>
+                </div>
+            </div>
+        </div>
+        <div class="cl_content cl_content_double">
+            <div class="cl_content_spec_d" style="width: 96%">
+                <vue-multi-image-upload @data-image="onFileUpload" :max="20" :data-reset="componen" :image-size="10000000" :image-format="['image/jpeg', 'image/png', 'image/jpg']"/>
+            </div>
+        </div>
+        <div class="cl_content cl_content_double">
+            <div class="cl_content_spec_d">
+                <div class="btnPart">
+                    <button class="btn btn_white btn_resize"  @click="clear">Очистить</button>
+                </div>
+                <div class="btnPart">
+                    <button class="btn btn_yellow btn_resize" @click="createUpdate">{{ isCreateProp === true ? 'Создать' : 'Сохранить' }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</template>
+
+<style>
+</style>
+
+<script>
+import CommunicationService from '@/services/CommunicationService';
+import DistrictService from '@/services/DistrictService';
+import EnumService from '@/services/EnumService';
+import RealEstateService from '@/services/RealEstateService';
+import UserService from '@/services/UserService';
+import { VueMultiImageUpload } from '@zakerxa/vue-multiple-image-upload';
+import Multiselect from 'vue-multiselect';
+
+export default{
+    data() {
+        return {
+            componen: {},
+            images: [],
+            agents: [],
+            item:{
+                type: 'PLOT',
+                plotArea:null,
+                price:null,
+                handPrice:null,
+                ownerFullName:'',
+                ownerPhone:'',
+                ownerAdditionalPhone:'',
+                description:'',
+                address: '',
+                note: '',
+                offerType:null,
+                paymentType: null,
+                documentType: null,
+                communicationIds:[],
+                subDistrictId:null,
+                dealType:null,
+                status:null,
+                realtorId: null
+            },
+            offerTypes:[
+                {
+                    name:"Посредник",
+                    value:"BROKER"
+                },
+                {
+                    name:'Риелтор',
+                    value:'REALTOR'
+                },
+                {
+                    name:'Подрядчик',
+                    value:'CONTRACTOR'
+                },
+                {
+                    name:'Собственник',
+                    value:'OWNER'
+                }
+            ],
+            paymentTypes: [
+                {
+                    name:'Возможна рассрочка',
+                    value:'INSTALLMENTS_POSSIBLE'
+                },
+                {
+                    name:'Бартер на дом',
+                    value:'HOME_BARTER'
+                },
+                {
+                    name:'Бартер на квартиру',
+                    value:'HOME_BARTER'
+                },
+                {
+                    name:'Бартер на машину',
+                    value:'CAR_BARTER'
+                },
+                {
+                    name:'Наличка',
+                    value:'CASH'
+                }
+            ],
+            documentTypes:[
+                {
+                    name:'ДДУ',
+                    value:'DDU'
+                },
+                {
+                    name:'Тех. паспорт',
+                    value:'TECH_PASSPORT'
+                },
+                {
+                    name:'Договор купли-продажи',
+                    value:'SALE_BUY_DEAL'
+                },
+                {
+                    name: "Красная книга",
+                    value: "RED_BOOK"
+                },
+                {
+                    name: "Зеленая книга",
+                    value: "GREEN_BOOK"
+                }
+            ],
+            communications:[],
+            districts:[],
+            dealTypes:[
+                {
+                    name:'Продажа',
+                    value: 'SALE'
+                },
+                {
+                    name:'Аренда',
+                    value: 'RENT'
+                },
+                {
+                    name:'Купля',
+                    value:'BUY'
+                }
+            ],
+            statusList:[
+                {
+                    name: '',
+                    value: 'USUAL'
+                },
+                {
+                    name:'Срочный',
+                    value:'URGENT'
+                },
+                {
+                    name:'Выкупной',
+                    value:'REDEMPTION'
+                },
+                {
+                    name:'Эксклюзивный',
+                    value:'EXCLUSIVE'
+                },
+                {
+                    name:'Альтернативный',
+                    value:'ALTERNATIVE'
+                }
+            ]
+        }
+    },
+    components:{
+        Multiselect,
+        VueMultiImageUpload
+    },
+    props:{
+        isCreateProp:{
+            type: Boolean,
+            required: true
+        },
+        realEstateProp:{
+            type: Object,
+            required: false
+        },
+        idProp:{
+            type: undefined,
+            required: false
+        }
+    },
+    methods:{
+        onFileUpload(e){
+            let imgs = [];
+            e.map(res => imgs.push(res));
+            this.images = imgs;
+        },
+        clear(){
+            this.item.plotArea = null;
+            this.item.communicationIds = [];
+            this.item.price = null;
+            this.item.handPrice = null;
+            this.item.paymentType = null;
+            this.item.documentType = null;
+            this.item.dealType = null;
+            this.item.offerType = null;
+            this.item.status = null;
+            this.item.address = '';
+            this.item.note = '';
+            this.item.ownerFullName = '';
+            this.item.description = '';
+            this.item.ownerPhone = '';
+            this.item.ownerAdditionalPhone = '';
+            this.item.subDistrictId = null;
+            this.item.realtorId = null;
+        },
+        createUpdate(){
+            if(this.isCreateProp === true){
+                RealEstateService.create(this.item, this.images, this.$store.getters.getToken)
+                .then(response => {
+                    this.$router.push('/');
+                 })
+                 .catch(error => {
+                     alert(error.response.data);
+                 })
+            }
+            else{
+                RealEstateService.update(this.idProp, this.item, this.images, this.$store.getters.getToken)
+                .then(response => {
+                     location.reload();
+                 })
+                 .catch(error => {
+                     alert(error.response.data);
+                 })
+            }
+        }
+    },
+    created(){
+        UserService.getAllAgentsList()
+        .then(response => {
+            this.agents = response.data;
+            if((this.$store.getters.getRole === 'ADMIN' || this.$store.getters.getRole === 'HEAD') && this.isCreateProp === false){
+                const userId = this.realEstateProp.shortInfo.realtor.id;
+                this.item.realtorId = UserService.findUserByIdForSelect(userId, this.agents);
+            }
+        })
+        .catch(error => {
+            console.log(error);
+        });
+
+        DistrictService.getAll(this.$store.getters.getToken)
+        .then(respone => {
+            this.districts = respone.data;
+            if(this.isCreateProp === false){
+                const subDistrictId = this.realEstateProp.subDistrictId;
+                this.item.subDistrictId = DistrictService.findSubDistrictByIdForSelect(subDistrictId, this.districts);
+            }
+        })
+        .catch(error => {
+            console.log(error);
+        });
+
+        CommunicationService.getAll(this.$store.getters.getToken)
+        .then(response => {
+            this.communications = response.data;
+            if(this.isCreateProp === false){
+                const communicationIds = CommunicationService.getCommunicationIdFromRealEstateCommunications(this.realEstateProp.realEstateCommunicationDTOS);
+                this.item.communicationIds = CommunicationService.findCommunicationsByIdForSelect(communicationIds, this.communications);
+            }
+        })
+        .catch(error => {
+            console.log(error)
+        });
+
+        if(this.isCreateProp === false){
+            this.item.plotArea = this.realEstateProp.plotArea;
+            this.item.price = this.realEstateProp.price;
+            this.item.handPrice = this.realEstateProp.handPrice;
+            this.item.address = this.realEstateProp.address;
+            this.item.note = this.realEstateProp.note;
+            this.item.ownerFullName = this.realEstateProp.ownerFullName;
+            this.item.description = this.realEstateProp.description;
+            this.item.ownerPhone = this.realEstateProp.ownerPhone;
+            this.item.ownerAdditionalPhone = this.realEstateProp.ownerAdditionalPhone;
+            this.item.dealType = EnumService.findFromEnum(this.realEstateProp.dealType, this.dealTypes);
+            this.item.paymentType = EnumService.findFromEnum(this.realEstateProp.paymentType, this.paymentTypes);
+            this.item.documentType = EnumService.findFromEnum(this.realEstateProp.documentType, this.documentTypes);
+            this.item.offerType = EnumService.findFromEnum(this.realEstateProp.offerType, this.offerTypes);
+            this.item.status = EnumService.findFromEnum(this.realEstateProp.status, this.statusList);
+        }
+    }
+}
+</script>

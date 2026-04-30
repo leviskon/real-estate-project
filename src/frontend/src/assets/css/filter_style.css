@@ -1,0 +1,245 @@
+/* =========================
+   PAGINATION
+========================= */
+.pagination-container {
+    display: flex;
+    column-gap: 8px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.paginate-buttons {
+    height: 40px;
+    width: 40px;
+    border-radius: 12px; /* Более современное скругление вместо 20px */
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid #e3e9f2;
+    color: #172033;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.24s ease;
+}
+
+.paginate-buttons:hover {
+    background-color: #eaf2ff; /* Мягкий синий фон при наведении */
+    border-color: #bfd3ff;
+    color: #1f6fff;
+}
+
+.active-page {
+    background-color: #1f6fff;
+    border: 1px solid #1f6fff;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(31, 111, 255, 0.24);
+}
+
+.active-page:hover {
+    background-color: #1459d9;
+    border-color: #1459d9;
+    color: #ffffff;
+}
+
+/* =========================
+   BUTTON 77 (PILL SHAPE GRADIENT)
+========================= */
+.button-77 {
+    align-items: center;
+    appearance: none;
+    background-clip: padding-box;
+    background-image: none;
+    border-style: none;
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    display: inline-block;
+    flex-direction: row;
+    flex-shrink: 0;
+    font-family: 'Poppins', sans-serif; /* Привел к общему шрифту */
+    font-size: 15px;
+    font-weight: 600;
+    justify-content: center;
+    line-height: 24px;
+    margin: 0;
+    min-height: 64px;
+    outline: none;
+    overflow: visible;
+    padding: 19px 26px;
+    pointer-events: auto;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    vertical-align: middle;
+    width: 100%;
+    word-break: keep-all;
+    z-index: 0;
+    background: none;
+}
+
+@media (min-width: 768px) {
+    .button-77 {
+        padding: 19px 32px;
+    }
+}
+
+.button-77:before,
+.button-77:after {
+    border-radius: 80px;
+}
+
+.button-77:before {
+    background-color: rgba(31, 111, 255, 0.32); /* Синее свечение вместо желтого */
+    content: "";
+    display: block;
+    height: 100%;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: -2;
+}
+
+.button-77:after {
+    background-color: initial;
+    background-image: linear-gradient(92.83deg, #1f6fff 0, #4e8dff 100%); /* Синий градиент */
+    bottom: 4px;
+    content: "";
+    display: block;
+    left: 4px;
+    overflow: hidden;
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    transition: all 150ms ease-out;
+    z-index: -1;
+}
+
+.button-77:hover:not(:disabled):after {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    transition-timing-function: ease-in;
+}
+
+.button-77:active:not(:disabled) {
+    color: #e3e9f2;
+}
+
+.button-77:active:not(:disabled):after {
+    /* Более глубокий синий при нажатии */
+    background-image: linear-gradient(0deg, rgba(0, 0, 0, .1), rgba(0, 0, 0, .1)), linear-gradient(92.83deg, #1459d9 0, #1f6fff 100%);
+    bottom: 4px;
+    left: 4px;
+    right: 4px;
+    top: 4px;
+}
+
+.button-77:disabled {
+    cursor: default;
+    opacity: .24;
+}
+
+/* =========================
+   BUTTON 29 (3D SOLID)
+========================= */
+.button-29 {
+    align-items: center;
+    appearance: none;
+    background-image: radial-gradient(100% 100% at 100% 0, #1f6fff 0, #1459d9 100%); /* Синий градиент */
+    border: 0;
+    border-radius: 12px; /* Смягчили углы */
+    /* Обновили тени под современный стиль */
+    box-shadow: rgba(15, 23, 42, .15) 0 2px 4px, rgba(15, 23, 42, .1) 0 7px 13px -3px, rgba(255, 255, 255, .2) 0 -3px 0 inset;
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    min-height: 44px; /* Чуть увеличили для тачскринов */
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    overflow: hidden;
+    padding: 10px 20px;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    transition: box-shadow .15s, transform .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: pre-line;
+    will-change: box-shadow, transform;
+    font-size: 14px;
+}
+
+.button-29:focus {
+    box-shadow: #4e8dff 0 0 0 1.5px inset, rgba(15, 23, 42, .2) 0 2px 4px, rgba(15, 23, 42, .15) 0 7px 13px -3px, #1459d9 0 -3px 0 inset;
+}
+
+.button-29:hover {
+    box-shadow: rgba(15, 23, 42, .2) 0 4px 8px, rgba(15, 23, 42, .15) 0 7px 13px -3px, #1459d9 0 -3px 0 inset;
+    transform: translateY(-2px);
+}
+
+.button-29:active {
+    box-shadow: #1459d9 0 3px 7px inset;
+    transform: translateY(2px);
+}
+
+/* =========================
+   BUTTON 30 (3D GHOST/OUTLINE)
+========================= */
+.button-30 {
+    align-items: center;
+    width: 100%;
+    appearance: none;
+    background-color: #FCFCFD;
+    border-radius: 12px;
+    border-width: 0;
+    box-sizing: border-box;
+    color: #172033;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    display: inline-block;
+    min-height: 44px;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    overflow: hidden;
+    padding: 10px 20px;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    transition: box-shadow .15s, transform .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: pre-line;
+    will-change: box-shadow, transform;
+    font-size: 14px;
+    word-wrap: break-word;
+    /* Светло-синие оттенки вместо желтых */
+    box-shadow: #e3e9f2 0 0 0 1.5px inset, rgba(15, 23, 42, 0.05) 0 2px 4px, rgba(15, 23, 42, 0.04) 0 7px 13px -3px, #e3e9f2 0 -3px 0 inset;
+}
+
+.button-30:hover {
+    box-shadow: rgba(15, 23, 42, 0.08) 0 4px 8px, rgba(15, 23, 42, 0.06) 0 7px 13px -3px, #bfd3ff 0 -3px 0 inset;
+    color: #1f6fff;
+    transform: translateY(-2px);
+}
+
+.button-30:active {
+    box-shadow: #d9e3f0 0 3px 7px inset;
+    transform: translateY(2px);
+}

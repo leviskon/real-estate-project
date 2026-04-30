@@ -1,0 +1,505 @@
+/* =========================
+   VUE-MULTISELECT (MODERNIZED & BLUE)
+========================= */
+
+fieldset[disabled] .multiselect {
+    pointer-events: none;
+}
+
+.multiselect__spinner {
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    width: 46px; /* Адаптировано под новую высоту */
+    height: 46px;
+    background: #fff;
+    display: block;
+    border-radius: 14px;
+}
+
+.multiselect__spinner::before,
+.multiselect__spinner::after {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: 50%;
+    margin: -8px 0 0 -8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    /* Заменили зеленый Vue на наш синий акцент */
+    border-color: #1f6fff transparent transparent;
+    border-style: solid;
+    border-width: 2px;
+    box-shadow: 0 0 0 1px transparent;
+}
+
+.multiselect__spinner::before {
+    animation: spinning 2.4s cubic-bezier(0.41, 0.26, 0.2, 0.62) infinite;
+}
+
+.multiselect__spinner::after {
+    animation: spinning 2.4s cubic-bezier(0.51, 0.09, 0.21, 0.8) infinite;
+}
+
+.multiselect__loading-enter-active,
+.multiselect__loading-leave-active {
+    transition: opacity 0.4s ease-in-out;
+    opacity: 1;
+}
+
+.multiselect__loading-enter,
+.multiselect__loading-leave-active {
+    opacity: 0;
+}
+
+.multiselect,
+.multiselect__input,
+.multiselect__single {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    touch-action: manipulation;
+}
+
+.multiselect {
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: 48px; /* Увеличено для соответствия новым инпутам */
+    text-align: left;
+    color: #172033; /* Основной темный цвет текста */
+}
+
+.multiselect * {
+    box-sizing: border-box;
+}
+
+.multiselect:focus {
+    outline: none;
+}
+
+.multiselect--disabled {
+    background: #f5f7fb;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.multiselect--active {
+    z-index: 50;
+}
+
+.multiselect--active:not(.multiselect--above) .multiselect__current,
+.multiselect--active:not(.multiselect--above) .multiselect__input,
+.multiselect--active:not(.multiselect--above) .multiselect__tags {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-color: #1f6fff; /* Подсветка рамки при открытии */
+}
+
+.multiselect--active .multiselect__select {
+    transform: rotateZ(180deg);
+}
+
+.multiselect--above.multiselect--active .multiselect__current,
+.multiselect--above.multiselect--active .multiselect__input,
+.multiselect--above.multiselect--active .multiselect__tags {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-color: #1f6fff;
+}
+
+.multiselect__input,
+.multiselect__single {
+    position: relative;
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    padding: 0 0 0 5px;
+    width: calc(100%);
+    transition: border 0.24s ease;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    vertical-align: top;
+    color: #172033;
+}
+
+.multiselect__input::placeholder {
+    color: #98a3b7; /* Новый цвет плейсхолдера */
+    font-weight: 400;
+}
+
+.multiselect__tag ~ .multiselect__input,
+.multiselect__tag ~ .multiselect__single {
+    width: auto;
+}
+
+.multiselect__input:hover,
+.multiselect__single:hover {
+    border-color: #bfd3ff;
+}
+
+.multiselect__input:focus,
+.multiselect__single:focus {
+    border-color: #1f6fff;
+    outline: none;
+}
+
+.multiselect__single {
+    padding-left: 6px;
+    margin-bottom: 8px;
+}
+
+.multiselect__tags-wrap {
+    display: inline;
+}
+
+.multiselect__tags {
+    min-height: 48px;
+    display: block;
+    padding: 10px 40px 0 14px; /* Адаптировано под высоту 48px */
+    border-radius: 14px;
+    border: 1px solid #d9e3f0;
+    background: #ffffff;
+    font-size: 14px;
+    transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.multiselect:hover .multiselect__tags {
+    border-color: #bfd3ff;
+}
+
+.multiselect--active .multiselect__tags {
+    box-shadow: 0 0 0 4px rgba(31, 111, 255, 0.11);
+}
+
+.multiselect__tag {
+    position: relative;
+    display: inline-block;
+    padding: 6px 30px 6px 12px;
+    border-radius: 8px;
+    margin-right: 10px;
+    margin-bottom: 8px;
+    /* Убрали желтый #F5D103, поставили нежный синий */
+    background: #eaf2ff;
+    color: #1f6fff;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+}
+
+.multiselect__tag-icon {
+    cursor: pointer;
+    margin-left: 7px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    font-weight: 700;
+    font-style: initial;
+    width: 24px;
+    text-align: center;
+    line-height: 26px; /* Выравнивание крестика */
+    transition: all 0.2s ease;
+    border-radius: 8px;
+}
+
+.multiselect__tag-icon::after {
+    content: "×";
+    color: #1f6fff; /* Синий крестик */
+    font-size: 18px;
+}
+
+.multiselect__tag-icon:focus,
+.multiselect__tag-icon:hover {
+    background: #1f6fff;
+}
+
+.multiselect__tag-icon:focus::after,
+.multiselect__tag-icon:hover::after {
+    color: white;
+}
+
+.multiselect__current {
+    line-height: 16px;
+    min-height: 48px;
+    box-sizing: border-box;
+    display: block;
+    overflow: hidden;
+    padding: 16px 14px 0;
+    padding-right: 30px;
+    white-space: nowrap;
+    margin: 0;
+    text-decoration: none;
+    border-radius: 14px;
+    border: 1px solid #d9e3f0;
+    cursor: pointer;
+}
+
+.multiselect__select {
+    line-height: 16px;
+    display: block;
+    position: absolute;
+    box-sizing: border-box;
+    width: 40px;
+    height: 46px; /* Адаптация под 48px контейнер */
+    right: 1px;
+    top: 1px;
+    padding: 10px 8px;
+    margin: 0;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.multiselect__select::before {
+    position: relative;
+    right: 0;
+    top: 50%;
+    color: #98a3b7;
+    margin-top: 4px;
+    border-style: solid;
+    border-width: 6px 5px 0 5px;
+    border-color: #98a3b7 transparent transparent transparent;
+    content: "";
+}
+
+.multiselect__placeholder {
+    color: #98a3b7;
+    display: inline-block;
+    margin-bottom: 10px;
+    padding-top: 2px;
+}
+
+.multiselect--active .multiselect__placeholder {
+    display: none;
+}
+
+.multiselect__content-wrapper {
+    position: absolute;
+    display: block;
+    background: #fff;
+    width: 100%;
+    max-height: 240px;
+    overflow: auto;
+    border: 1px solid #d9e3f0;
+    border-top: none;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    z-index: 50;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08); /* Современная мягкая тень */
+}
+
+.multiselect__content {
+    list-style: none;
+    display: inline-block;
+    padding: 0;
+    margin: 0;
+    min-width: 100%;
+    vertical-align: top;
+}
+
+.multiselect--above .multiselect__content-wrapper {
+    bottom: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom: none;
+    border-top: 1px solid #d9e3f0;
+    box-shadow: 0 -14px 28px rgba(15, 23, 42, 0.08);
+}
+
+.multiselect__content::-webkit-scrollbar {
+    width: 6px;
+}
+.multiselect__content::-webkit-scrollbar-thumb {
+    background-color: #d9e3f0;
+    border-radius: 10px;
+}
+
+.multiselect__element {
+    display: block;
+}
+
+.multiselect__option {
+    display: block;
+    padding: 12px 20px;
+    min-height: 44px;
+    line-height: 20px;
+    text-decoration: none;
+    text-transform: none;
+    vertical-align: middle;
+    position: relative;
+    cursor: pointer;
+    white-space: nowrap;
+    color: #172033;
+}
+
+.multiselect__option::after {
+    top: 0;
+    right: 0;
+    position: absolute;
+    line-height: 44px;
+    padding-right: 16px;
+    padding-left: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Эффект наведения мыши */
+@media only screen and (min-width: 1100px) { 
+    .multiselect__option--highlight {
+        background: #1f6fff; /* Синий вместо оранжевого #ff9900 */
+        outline: none;
+        color: white;
+    }
+  
+    .multiselect__option--highlight::after {
+        content: attr(data-select);
+        background: #1f6fff;
+        color: white;
+    }
+}
+
+/* Выбранный пункт */
+.multiselect__option--selected {
+    background: #f5f7fb;
+    color: #1f6fff;
+    font-weight: 600;
+}
+
+.multiselect__option--selected::after {
+    content: attr(data-selected);
+    color: #7b879c;
+    background: inherit;
+}
+
+/* Наведение на УЖЕ выбранный пункт (Отмена выбора) */
+.multiselect__option--selected.multiselect__option--highlight {
+    background: #ffe5e5; /* Мягкий красный фон вместо жесткого #ff6a6a */
+    color: #e5484d; /* Красный текст */
+}
+
+.multiselect__option--selected.multiselect__option--highlight::after {
+    background: #ffe5e5;
+    content: attr(data-deselect);
+    color: #e5484d;
+}
+
+.multiselect--disabled .multiselect__current,
+.multiselect--disabled .multiselect__select {
+    background: #f5f7fb;
+    color: #98a3b7;
+}
+
+.multiselect__option--disabled {
+    background: #f5f7fb !important;
+    color: #98a3b7 !important;
+    cursor: text;
+    pointer-events: none;
+}
+
+/* Группы элементов */
+.multiselect__option--group {
+    background: #f5f7fb; /* Нейтральный фон вместо красного #f93a13 */
+    color: #7b879c;
+    padding-left: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+.multiselect__option--group.multiselect__option--highlight {
+    background: #e3e9f2; /* Темно-серый/синий вместо #35495e */
+    color: #172033;
+}
+
+.multiselect__option--group.multiselect__option--highlight::after {
+    background: #e3e9f2;
+}
+
+.multiselect__option--disabled.multiselect__option--highlight {
+    background: #d9e3f0;
+}
+
+.multiselect__option--group-selected.multiselect__option--highlight {
+    background: #ffe5e5;
+    color: #e5484d;
+}
+
+.multiselect__option--group-selected.multiselect__option--highlight::after {
+    background: #ffe5e5;
+    content: attr(data-deselect);
+    color: #e5484d;
+}
+
+.multiselect-enter-active,
+.multiselect-leave-active {
+    transition: all 0.2s ease;
+}
+
+.multiselect-enter,
+.multiselect-leave-active {
+    opacity: 0;
+    transform: translateY(-5px); /* Легкая анимация всплытия */
+}
+
+.multiselect__strong {
+    margin-bottom: 8px;
+    line-height: 20px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+/* RTL Поддержка */
+*[dir="rtl"] .multiselect {
+    text-align: right;
+}
+
+*[dir="rtl"] .multiselect__select {
+    right: auto;
+    left: 1px;
+}
+
+*[dir="rtl"] .multiselect__tags {
+    padding: 10px 14px 0 40px;
+}
+
+*[dir="rtl"] .multiselect__content {
+    text-align: right;
+}
+
+*[dir="rtl"] .multiselect__option::after {
+    right: auto;
+    left: 0;
+}
+
+*[dir="rtl"] .multiselect__clear {
+    right: auto;
+    left: 12px;
+}
+
+*[dir="rtl"] .multiselect__spinner {
+    right: auto;
+    left: 1px;
+}
+
+@keyframes spinning {
+    from {
+        transform: rotate(0);
+    }
+    to {
+        transform: rotate(2turn);
+    }
+}

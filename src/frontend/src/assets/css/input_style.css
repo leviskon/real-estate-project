@@ -1,0 +1,157 @@
+/* =========================
+   OPENMRS INPUT FIELDS (MODERNIZED & BLUE)
+========================= */
+
+:root {
+    --omrs-color-ink-lowest-contrast: rgba(15, 23, 42, 0.08);
+    --omrs-color-ink-low-contrast: #d9e3f0;
+    --omrs-color-ink-medium-contrast: #7b879c; /* Мягкий серый для текста */
+    --omrs-color-interaction: #1f6fff; /* НАШ ОСНОВНОЙ СИНИЙ вместо желтого #d5b500 */
+    --omrs-color-interaction-minus-two: #eaf2ff; /* Светло-синий фон */
+    --omrs-color-danger: #e5484d;
+    --omrs-color-bg-low-contrast: #f5f7fb;
+    --omrs-color-ink-high-contrast: #172033; /* Основной темный цвет текста */
+    --omrs-color-bg-high-contrast: #ffffff;
+}
+
+div.omrs-input-group {
+    margin-bottom: 24px;
+    position: relative;
+    width: 100%;
+    font-family: 'Poppins', sans-serif; /* Подключили наш шрифт */
+}
+
+div.omrs-input-group-w {
+    width: 100%; /* Убрал 90%, чтобы сетка не ломалась */
+}
+
+/* =========================
+   INPUT & TEXTAREA BASE
+========================= */
+.omrs-input-underlined > input, 
+.omrs-input-underlined > textarea {
+    border: none;
+    border-bottom: 2px solid var(--omrs-color-ink-low-contrast);
+    width: 100%;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px; /* Фиксированный размер вместо vw предотвращает зум на iOS */
+    font-weight: 500;
+    color: var(--omrs-color-ink-high-contrast);
+    padding: 24px 0 8px 0; /* Освобождаем место сверху для лейбла */
+    transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.omrs-input-underlined > textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.omrs-input-underlined > input:focus, 
+.omrs-input-underlined > textarea:focus {
+    outline: none;
+    border-bottom-color: var(--omrs-color-interaction);
+}
+
+/* =========================
+   FLOATING LABEL
+========================= */
+.omrs-input-label {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--omrs-color-ink-medium-contrast);
+    pointer-events: none; /* Чтобы клик сквозь лейбл попадал в инпут */
+    transition: top 0.24s ease, font-size 0.24s ease, color 0.24s ease, font-weight 0.24s ease;
+}
+
+/* Анимация при фокусе или когда поле заполнено (валидно) */
+.omrs-input-underlined > input:focus + .omrs-input-label,
+.omrs-input-underlined > input:valid + .omrs-input-label,
+.omrs-input-underlined > textarea:focus + .omrs-input-label,
+.omrs-input-underlined > textarea:valid + .omrs-input-label {
+    top: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Окрашиваем лейбл в синий ТОЛЬКО если поле в фокусе (и нет ошибки) */
+.omrs-input-underlined:not(.omrs-input-danger) > input:focus + .omrs-input-label,
+.omrs-input-underlined:not(.omrs-input-danger) > textarea:focus + .omrs-input-label {
+    color: var(--omrs-color-interaction);
+}
+
+/* Если поле заполнено, но не в фокусе — оставляем лейбл серым */
+.omrs-input-underlined > input:valid:not(:focus) + .omrs-input-label,
+.omrs-input-underlined > textarea:valid:not(:focus) + .omrs-input-label {
+    color: var(--omrs-color-ink-medium-contrast);
+}
+
+/* =========================
+   ICONS & HELPERS
+========================= */
+.omrs-input-underlined > svg {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    fill: var(--omrs-color-ink-medium-contrast);
+    transition: fill 0.24s ease;
+}
+
+.omrs-input-underlined:not(.omrs-input-danger) > input:focus ~ svg,
+.omrs-input-underlined:not(.omrs-input-danger) > textarea:focus ~ svg {
+    fill: var(--omrs-color-interaction);
+}
+
+.omrs-input-underlined > .omrs-input-helper {
+    font-size: 12px;
+    color: var(--omrs-color-ink-medium-contrast);
+    margin-top: 6px;
+    display: block;
+}
+
+/* =========================
+   DISABLED STATE
+========================= */
+.omrs-input-underlined > input:disabled,
+.omrs-input-underlined > textarea:disabled {
+    background: var(--omrs-color-bg-low-contrast);
+    color: var(--omrs-color-ink-low-contrast);
+    cursor: not-allowed;
+    border-bottom-style: dashed;
+}
+
+.omrs-input-underlined > input:disabled + .omrs-input-label,
+.omrs-input-underlined > textarea:disabled + .omrs-input-label,
+.omrs-input-underlined > input:disabled ~ .omrs-input-helper,
+.omrs-input-underlined > textarea:disabled ~ .omrs-input-helper {
+    color: var(--omrs-color-ink-low-contrast);
+}
+
+.omrs-input-underlined > input:disabled ~ svg,
+.omrs-input-underlined > textarea:disabled ~ svg {
+    fill: var(--omrs-color-ink-low-contrast);
+}
+
+/* =========================
+   DANGER / ERROR STATE
+========================= */
+.omrs-input-underlined.omrs-input-danger > input,
+.omrs-input-underlined.omrs-input-danger > textarea {
+    border-bottom-color: var(--omrs-color-danger);
+}
+
+.omrs-input-underlined.omrs-input-danger > .omrs-input-label, 
+.omrs-input-underlined.omrs-input-danger > .omrs-input-helper {
+    color: var(--omrs-color-danger);
+}
+
+.omrs-input-underlined.omrs-input-danger > svg {
+    fill: var(--omrs-color-danger);
+}

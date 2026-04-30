@@ -1,0 +1,60 @@
+/* =========================
+   BADGES & LABELS
+========================= */
+
+.lb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px; /* Фиксированный размер вместо vw */
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase; /* В верхнем регистре бейджи выглядят аккуратнее */
+    border-radius: 8px; /* Современное мягкое скругление */
+    padding: 4px 10px;
+    border: 1px solid transparent; /* Убрали двойную рамку */
+    line-height: 1.2;
+    white-space: nowrap; /* Чтобы текст внутри бейджа не переносился */
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Эффект легкого всплытия при наведении, если бейдж кликабельный */
+a.lb:hover, 
+button.lb:hover {
+    transform: translateY(-1px);
+    cursor: pointer;
+}
+
+/* Красный бейдж (Ошибка / Важное) */
+.lb-red {
+    color: #ffffff;
+    background-color: var(--danger, #e5484d);
+    border-color: var(--danger, #e5484d);
+    box-shadow: 0 4px 10px rgba(229, 72, 77, 0.2); /* Мягкая тень в тон */
+}
+
+/* Зеленый бейдж (Успех / Активно) */
+.lb-green {
+    color: #ffffff;
+    background-color: var(--success, #14b86a);
+    border-color: var(--success, #14b86a);
+    box-shadow: 0 4px 10px rgba(20, 184, 106, 0.2);
+}
+
+/* Утилита для отступа слева */
+.lb-ml {
+    margin-left: 8px; /* Заменили 1% на стабильные пиксели */
+}
+
+/* Текстовый лейбл рядом с инпутом или бейджем */
+.cl_lb {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px; /* Убрали 1vw */
+    font-weight: 500;
+    color: var(--muted, #6c7891); /* Используем приглушенный цвет из нашей палитры */
+    margin-left: 12px; /* Убрали 1vw */
+    vertical-align: middle;
+}

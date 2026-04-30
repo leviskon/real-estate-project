@@ -1,0 +1,11 @@
+.file-select input{
+    width: 40%;
+}
+
+.file-select-button{
+
+}
+
+.file-select-button img{
+    content: url("../images/gallery.png");
+}
