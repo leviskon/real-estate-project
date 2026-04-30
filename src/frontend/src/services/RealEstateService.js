@@ -45,7 +45,7 @@ class RealEstateService{
         formData.append('createRealEstate', blob);
 
         return axios.post(
-            'api/real-estate',
+            '/api/real-estate',
             formData,
             {
                 headers: {

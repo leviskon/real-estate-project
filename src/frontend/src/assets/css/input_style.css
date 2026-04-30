@@ -5,24 +5,24 @@
 :root {
     --omrs-color-ink-lowest-contrast: rgba(15, 23, 42, 0.08);
     --omrs-color-ink-low-contrast: #d9e3f0;
-    --omrs-color-ink-medium-contrast: #7b879c; /* Мягкий серый для текста */
-    --omrs-color-interaction: #1f6fff; /* НАШ ОСНОВНОЙ СИНИЙ вместо желтого #d5b500 */
-    --omrs-color-interaction-minus-two: #eaf2ff; /* Светло-синий фон */
+    --omrs-color-ink-medium-contrast: #7b879c;
+    --omrs-color-interaction: #1f6fff;
+    --omrs-color-interaction-minus-two: #eaf2ff;
     --omrs-color-danger: #e5484d;
     --omrs-color-bg-low-contrast: #f5f7fb;
-    --omrs-color-ink-high-contrast: #172033; /* Основной темный цвет текста */
+    --omrs-color-ink-high-contrast: #172033;
     --omrs-color-bg-high-contrast: #ffffff;
 }
 
 div.omrs-input-group {
-    margin-bottom: 24px;
+    margin-bottom: 0;
     position: relative;
     width: 100%;
-    font-family: 'Poppins', sans-serif; /* Подключили наш шрифт */
+    font-family: 'Poppins', sans-serif;
 }
 
 div.omrs-input-group-w {
-    width: 100%; /* Убрал 90%, чтобы сетка не ломалась */
+    width: 100%;
 }
 
 /* =========================
@@ -35,11 +35,12 @@ div.omrs-input-group-w {
     width: 100%;
     background: transparent;
     font-family: 'Poppins', sans-serif;
-    font-size: 16px; /* Фиксированный размер вместо vw предотвращает зум на iOS */
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 400;
     color: var(--omrs-color-ink-high-contrast);
-    padding: 24px 0 8px 0; /* Освобождаем место сверху для лейбла */
+    padding: 18px 0 6px 0;
     transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    height: auto;
 }
 
 .omrs-input-underlined > textarea {
@@ -58,28 +59,28 @@ div.omrs-input-group-w {
 ========================= */
 .omrs-input-label {
     position: absolute;
-    top: 24px;
+    top: 18px;
     left: 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 400;
     color: var(--omrs-color-ink-medium-contrast);
-    pointer-events: none; /* Чтобы клик сквозь лейбл попадал в инпут */
+    pointer-events: none;
     transition: top 0.24s ease, font-size 0.24s ease, color 0.24s ease, font-weight 0.24s ease;
 }
 
-/* Анимация при фокусе или когда поле заполнено (валидно) */
+/* Анимация при фокусе или когда поле заполнено */
 .omrs-input-underlined > input:focus + .omrs-input-label,
 .omrs-input-underlined > input:valid + .omrs-input-label,
 .omrs-input-underlined > textarea:focus + .omrs-input-label,
 .omrs-input-underlined > textarea:valid + .omrs-input-label {
     top: 0;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
 
-/* Окрашиваем лейбл в синий ТОЛЬКО если поле в фокусе (и нет ошибки) */
+/* Окрашиваем лейбл в синий ТОЛЬКО если поле в фокусе */
 .omrs-input-underlined:not(.omrs-input-danger) > input:focus + .omrs-input-label,
 .omrs-input-underlined:not(.omrs-input-danger) > textarea:focus + .omrs-input-label {
     color: var(--omrs-color-interaction);
@@ -96,10 +97,10 @@ div.omrs-input-group-w {
 ========================= */
 .omrs-input-underlined > svg {
     position: absolute;
-    top: 24px;
+    top: 18px;
     right: 0;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: var(--omrs-color-ink-medium-contrast);
     transition: fill 0.24s ease;
 }
@@ -110,9 +111,9 @@ div.omrs-input-group-w {
 }
 
 .omrs-input-underlined > .omrs-input-helper {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--omrs-color-ink-medium-contrast);
-    margin-top: 6px;
+    margin-top: 4px;
     display: block;
 }
 

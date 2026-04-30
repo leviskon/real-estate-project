@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="cl_head">
-            <label><h2>Коммерческая</h2></label>
+            <h2>Коммерческая</h2>
         </div>
         <div class="cl_content cl_content_double" >
             <div class="cl_content_item">
@@ -313,7 +313,7 @@
                 </div>
             </div>
             <div class="cl_content_spec_d">
-                <div class="omrs-input-group" style="width: 95%;">
+                <div class="omrs-input-group">
                     <label class="omrs-input-underlined">
                         <textarea style="height: 18vw;" v-model="item.description" required></textarea>
                         <span class="omrs-input-label">Описание</span>
@@ -342,22 +342,55 @@
             </div>
         </div>
         <div class="cl_content cl_content_double">
-            <div class="cl_content_spec_d" style="width: 96%">
+            <div class="cl_content_spec_d">
                 <vue-multi-image-upload @data-image="onFileUpload" :max="20" :data-reset="componen" :image-size="10000000" :image-format="['image/jpeg', 'image/png', 'image/jpg']"/>
             </div>
         </div>
         <div class="cl_content cl_content_double">
             <div class="cl_content_spec_d">
                 <div class="btnPart">
-                    <button class="btn btn_white btn_resize"  @click="clear">Очистить</button>
+                    <button class="btn btn_white btn_resize" @click="clear" :disabled="isLoading">Очистить</button>
                 </div>
                 <div class="btnPart">
-                    <button class="btn btn_yellow btn_resize" @click="createUpdate">{{ isCreateProp === true ? 'Создать' : 'Сохранить' }}</button>
+                    <button class="btn btn_yellow btn_resize" @click="createUpdate" :disabled="isLoading">
+                        <span v-if="!isLoading">{{ isCreateProp === true ? 'Создать' : 'Сохранить' }}</span>
+                        <span v-else class="btn-loading">
+                            <span class="spinner"></span>
+                            <span>{{ isCreateProp === true ? 'Создание...' : 'Сохранение...' }}</span>
+                        </span>
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 </template>
+
+<style scoped>
+.btn-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+</style>
 
 <style>
 </style>
@@ -377,6 +410,7 @@ export default{
             componen: {},
             images: [],
             agents: [],
+            isLoading: false,
             item:{
                 type: 'COMMERCIAL',
                 roomsAmount:null,
@@ -624,14 +658,29 @@ export default{
             this.item.realtorId = null;
         },
         createUpdate(){
+            if(this.isLoading) return;
+            
+            this.isLoading = true;
+            
             if(this.isCreateProp === true){
                 RealEstateService.create(this.item, this.images, this.$store.getters.getToken)
                 .then(response => {
                     this.$router.push('/');
                  })
                  .catch(error => {
-                     alert(error.response.data);
+                     if(error.response && error.response.data){
+                         if(typeof error.response.data === 'string'){
+                             alert(error.response.data);
+                         } else {
+                             alert(JSON.stringify(error.response.data));
+                         }
+                     } else {
+                         alert('Произошла ошибка при создании недвижимости');
+                     }
                  })
+                 .finally(() => {
+                     this.isLoading = false;
+                 });
             }
             else{
                 RealEstateService.update(this.idProp, this.item, this.images, this.$store.getters.getToken)
@@ -639,8 +688,19 @@ export default{
                      location.reload();
                  })
                  .catch(error => {
-                     alert(error.response.data);
+                     if(error.response && error.response.data){
+                         if(typeof error.response.data === 'string'){
+                             alert(error.response.data);
+                         } else {
+                             alert(JSON.stringify(error.response.data));
+                         }
+                     } else {
+                         alert('Произошла ошибка при обновлении недвижимости');
+                     }
                  })
+                 .finally(() => {
+                     this.isLoading = false;
+                 });
             }
         }
     },

@@ -127,7 +127,7 @@ a {
 }
 
 .m-top {
-    padding-top: 110px;
+    padding-top: 100px;
 }
 
 .__container,
@@ -787,6 +787,38 @@ input::placeholder, .multiselect__placeholder {
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
     margin-bottom: 60px;
+}
+
+.offers__loading {
+    width: 300%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    gap: 20px;
+}
+
+.offers__loading .spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.offers__loading .loading-text {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #666;
+    font-family: 'Poppins', sans-serif;
 }
 
 .offers__empty {

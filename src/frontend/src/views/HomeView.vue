@@ -271,11 +271,16 @@
 
         <div class="offers__container">
 
-            <div class="offers__empty" v-if="items.length == 0">
+            <div class="offers__loading" v-if="isLoading">
+                <div class="spinner"></div>
+                <p class="loading-text">Загрузка данных...</p>
+            </div>
+
+            <div class="offers__empty" v-if="!isLoading && items.length == 0">
                 Нет недвижимостей
             </div>
 
-            <div class="offer__card" v-for="item, index in items" v-if="items.length != 0" :key="index" :style="item.isDeleted === true ? 'filter: brightness(80%)' : ''">
+            <div class="offer__card" v-for="item, index in items" v-if="!isLoading && items.length != 0" :key="index" :style="item.isDeleted === true ? 'filter: brightness(80%)' : ''">
                 <div  @click.self="openInNewPage(item.id)" class="offer__card__img" :style="{ backgroundImage: item.image ? getUrl(item.image) : `url(${require('../assets/images/img_not_found.jpg')})`}">
                     <div class="quickly__temp" v-if="item.status=='Срочный'">
                         <div class="quickly__temp__main">Срочно</div>
@@ -385,6 +390,7 @@ export default {
     },
     data() {
         return {
+            isLoading: false,
             userEnteredMinPrice: false,
             userEnteredMaxPrice: false,
             baseUrl: window.location.origin,
@@ -516,6 +522,7 @@ export default {
         },
 
         filter(page) {
+            this.isLoading = true;
             RealEstateService.getAllByFilters(  this.active_type, 
                                                 this.district, 
                                                 this.prices[0], 
@@ -542,6 +549,10 @@ export default {
                 }
             })
             .catch(error => {
+                console.error('Ошибка загрузки данных:', error);
+            })
+            .finally(() => {
+                this.isLoading = false;
             });
         },
         getUrl(url) {
@@ -549,43 +560,34 @@ export default {
         }
     },
     created() {
-        DisrtictService.getAll()
-        .then(response => {
-            if (response.status == 200) {
-                this.districts = response.data;
+        this.isLoading = true;
+        
+        Promise.all([
+            DisrtictService.getAll(),
+            SeriesService.getAll(),
+            ApartmentComplexService.getAll(),
+            UserService.getAllAgentsList()
+        ])
+        .then(([districtsResponse, seriesResponse, jksResponse, agentsResponse]) => {
+            if (districtsResponse.status == 200) {
+                this.districts = districtsResponse.data;
             }
+            if (seriesResponse.status == 200) {
+                this.series = seriesResponse.data;
+            }
+            if (jksResponse.status == 200) {
+                this.jks = jksResponse.data;
+            }
+            if (agentsResponse.status == 200) {
+                this.agents = agentsResponse.data;
+            }
+            
+            return this.filter(this.currentPage);
         })
         .catch(error => {
+            console.error('Ошибка загрузки справочников:', error);
+            this.isLoading = false;
         });
-
-        SeriesService.getAll()
-        .then(response => {
-            if (response.status == 200) {
-                this.series = response.data;
-            }
-        })
-        .catch(error => {
-        });
-
-        ApartmentComplexService.getAll()
-        .then(response => {
-            if (response.status == 200) {
-                this.jks = response.data;
-            }
-        })
-        .catch(error => {
-        });
-
-        UserService.getAllAgentsList()
-        .then(response => {
-            if (response.status == 200) {
-                this.agents = response.data;
-            }
-        })
-        .catch(error => {
-        });
-
-        this.filter(this.currentPage);
     },
     watch: {
         active_type() {

@@ -58,6 +58,7 @@
 
 <script>
 import '@/assets/css/button_style.css';
+import '@/assets/css/client_style.css';
 import '@/assets/css/double_button_style.css';
 import '@/assets/css/file_upload_style.css';
 import '@/assets/css/filter_style.css';

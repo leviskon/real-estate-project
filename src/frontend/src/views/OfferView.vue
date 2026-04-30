@@ -1,4 +1,20 @@
 <template>
+    <!-- Кнопка назад -->
+    <div class="back__button__container" v-if="!isLoading">
+        <button class="back__button" @click="goBack">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Назад
+        </button>
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div class="offer__loading" v-if="isLoading">
+        <div class="spinner"></div>
+        <p class="loading-text">Загрузка данных...</p>
+    </div>
+
     <div class="show__list__background" v-show="show_list" @click.self="show_list = !show_list">
         <div class="show__list__modal">
             <svg @click="show_list = false" width="124" height="166" viewBox="0 0 124 166" fill="none" class="show__list__modal__close" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +53,7 @@
         </div>
     </div>
 
-    <div class="__container" v-if="realEstate">
+    <div class="__container" v-if="realEstate && !isLoading">
         <div class="item__grid">
 
 
@@ -275,10 +291,14 @@ export default {
         visibleRef: false,
         indexRef: 0,
         show_list: false,
-        isShowModal:false
+        isShowModal:false,
+        isLoading: true
     }
   },
   methods:{
+    goBack() {
+        this.$router.go(-1);
+    },
     close(){
         this.isShowModal = false;
     },
@@ -328,6 +348,7 @@ export default {
   },
   created(){
     window.scrollTo(0, 0);
+    this.isLoading = true;
     const id = this.$route.params.id;
     if(this.$store.getters.getToken){
         RealEstateService.getByIdSpec(id, this.$store.getters.getToken)
@@ -342,6 +363,9 @@ export default {
         .catch(error => {
             this.$router.push('/not-found');
             return;
+        })
+        .finally(() => {
+            this.isLoading = false;
         });
     }
     else{
@@ -357,6 +381,9 @@ export default {
         .catch(error => {
             this.$router.push('/not-found');
             return;
+        })
+        .finally(() => {
+            this.isLoading = false;
         });
     }
   }
@@ -364,6 +391,73 @@ export default {
 </script>
 
 <style>
+.back__button__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.back__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: 'Calibri', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back__button:hover {
+  background-color: #f5f5f5;
+  border-color: #3498db;
+  color: #3498db;
+  transform: translateX(-5px);
+}
+
+.back__button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.offer__loading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  gap: 20px;
+  min-height: 400px;
+}
+
+.offer__loading .spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.offer__loading .loading-text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #666;
+  font-family: 'Poppins', sans-serif;
+}
+
 .menu-icon {
   cursor: pointer;
 }

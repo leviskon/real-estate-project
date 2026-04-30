@@ -1,10 +1,11 @@
 <template>
     <div>
         <div class="clcontainer">
-            <div class="cl_content_spec_d" style="background-color: white; border-radius: 15px; padding: 1px; padding-bottom: 5%; height: auto;" v-if="isCreate===true">
-                <div class="cl_content_item">
-                    <label style="margin-left: 15%;" for="tt" class="omrs-input-label">Тип недвижимости:</label>
-                    <div class="cl_mlselect" style="margin: auto; width: 70%;">
+            <div class="type-selector-card" v-if="isCreate===true">
+                <h2 class="type-selector-title">Создание объекта недвижимости</h2>
+                <div class="type-selector-content">
+                    <label for="tt" class="type-selector-label">Выберите тип недвижимости</label>
+                    <div class="type-selector-dropdown">
                         <multiselect
                         id="tt"
                         v-model="type"
@@ -13,7 +14,7 @@
                         selectLabel=""
                         selectedLabel="Выбрано"
                         deselectLabel="Нажмите чтобы удалить"
-                        placeholder="Выберите">
+                        placeholder="Выберите тип">
                             <template slot="singleLabel" slot-scope="{ ss }">
                                 {{ ss.name }}
                             </template>
@@ -31,7 +32,63 @@
     </div>
 </template>
 
-<style>
+<style scoped>
+.type-selector-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.type-selector-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.type-selector-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.type-selector-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+}
+
+.type-selector-dropdown {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .type-selector-card {
+        padding: 2rem;
+        max-width: 100%;
+    }
+    
+    .type-selector-title {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .type-selector-card {
+        padding: 1.5rem;
+    }
+    
+    .type-selector-title {
+        font-size: 18px;
+    }
+}
 </style>
 
 <script>
