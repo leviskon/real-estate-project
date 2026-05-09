@@ -36,6 +36,7 @@ class PredictionRequest(BaseModel):
     district: str
     property_type: str  # "Квартира" или "Жилой дом"
     current_price_per_sqm: Optional[float] = None
+    factors: Optional[Dict[str, bool]] = None  # Дополнительные факторы
 
 class PredictionResponse(BaseModel):
     district: str
@@ -50,6 +51,8 @@ class PredictionResponse(BaseModel):
     confidence_interval_10y: Dict[str, float]
     trend: str  # "растущий", "стабильный", "падающий"
     recommendation: str
+    factors_impact: Optional[float] = 0.0  # Общее влияние факторов в %
+    applied_factors: Optional[List[Dict]] = []  # Список примененных факторов
 
 class DistrictInfo(BaseModel):
     district: str
@@ -162,6 +165,49 @@ def generate_recommendation(growth_5y: float, growth_10y: float, trend: str) -> 
     else:
         return f"Внимание: прогнозируется снижение цен на {abs(growth_10y):.1f}% за 10 лет. Рекомендуется дополнительный анализ рынка."
 
+# Коэффициенты влияния факторов на цену недвижимости
+FACTOR_IMPACTS = {
+    'school': 1.05,        # +5% если школа рядом (500м)
+    'busStop': 1.04,       # +4% если остановка рядом (300м)
+    'park': 1.03,          # +3% если парк рядом
+    'newRoad': 1.04,       # +4% если новая дорога
+    'mall': 1.06,          # +6% если ТЦ рядом
+    'newBuilding': 0.98    # -2% если новостройка рядом (конкуренция)
+}
+
+def apply_factors(base_price: float, factors: Optional[Dict[str, bool]]) -> tuple:
+    """
+    Применяет корректирующие коэффициенты к базовой цене
+    
+    Args:
+        base_price: Базовая цена из ML модели
+        factors: Словарь с факторами {factor_name: enabled}
+    
+    Returns:
+        (adjusted_price, total_impact_percent, applied_factors)
+    """
+    if not factors:
+        return base_price, 0.0, []
+    
+    adjusted_price = base_price
+    applied_factors = []
+    
+    for factor_name, factor_enabled in factors.items():
+        if factor_enabled and factor_name in FACTOR_IMPACTS:
+            multiplier = FACTOR_IMPACTS[factor_name]
+            adjusted_price = adjusted_price * multiplier
+            
+            # Сохраняем информацию о примененном факторе
+            impact_percent = (multiplier - 1) * 100
+            applied_factors.append({
+                'name': factor_name,
+                'impact': round(impact_percent, 1)
+            })
+    
+    total_impact = ((adjusted_price - base_price) / base_price) * 100
+    
+    return adjusted_price, round(total_impact, 1), applied_factors
+
 @app.on_event("startup")
 async def startup_event():
     """Инициализация при запуске сервиса"""
@@ -269,9 +315,13 @@ async def predict_price(request: PredictionRequest):
         price_5y = price_5y_predicted * adjustment_factor
         price_10y = price_10y_predicted * adjustment_factor
         
-        # Расчет роста
-        growth_5y = ((price_5y - current_price) / current_price) * 100
-        growth_10y = ((price_10y - current_price) / current_price) * 100
+        # Применяем факторы (если указаны)
+        price_5y_adjusted, factors_impact, applied_factors = apply_factors(price_5y, request.factors)
+        price_10y_adjusted, _, _ = apply_factors(price_10y, request.factors)
+        
+        # Расчет роста (с учетом факторов)
+        growth_5y = ((price_5y_adjusted - current_price) / current_price) * 100
+        growth_10y = ((price_10y_adjusted - current_price) / current_price) * 100
         annual_growth = growth_10y / 10
         
         # Расчет доверительных интервалов (на основе стандартного отклонения)
@@ -280,13 +330,13 @@ async def predict_price(request: PredictionRequest):
         confidence_margin_10y = std_price * 2.0
         
         conf_5y = {
-            'lower': max(0, price_5y - confidence_margin_5y),
-            'upper': price_5y + confidence_margin_5y
+            'lower': max(0, price_5y_adjusted - confidence_margin_5y),
+            'upper': price_5y_adjusted + confidence_margin_5y
         }
         
         conf_10y = {
-            'lower': max(0, price_10y - confidence_margin_10y),
-            'upper': price_10y + confidence_margin_10y
+            'lower': max(0, price_10y_adjusted - confidence_margin_10y),
+            'upper': price_10y_adjusted + confidence_margin_10y
         }
         
         # Определение тренда
@@ -299,8 +349,8 @@ async def predict_price(request: PredictionRequest):
             district=request.district,
             property_type=request.property_type,
             current_price_per_sqm=round(current_price, 2),
-            predicted_price_5_years=round(price_5y, 2),
-            predicted_price_10_years=round(price_10y, 2),
+            predicted_price_5_years=round(price_5y_adjusted, 2),
+            predicted_price_10_years=round(price_10y_adjusted, 2),
             growth_5_years_percent=round(growth_5y, 2),
             growth_10_years_percent=round(growth_10y, 2),
             annual_growth_rate=round(annual_growth, 2),
@@ -313,7 +363,9 @@ async def predict_price(request: PredictionRequest):
                 'upper': round(conf_10y['upper'], 2)
             },
             trend=trend,
-            recommendation=recommendation
+            recommendation=recommendation,
+            factors_impact=factors_impact,
+            applied_factors=applied_factors
         )
         
     except Exception as e:

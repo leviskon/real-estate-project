@@ -1,6 +1,7 @@
 package com.real_estate.main.models.dtos;
 
 import lombok.*;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -20,4 +21,6 @@ public class MLPredictionResponseDTO {
     private Map<String, Double> confidenceInterval10y;
     private String trend;
     private String recommendation;
+    private Double factorsImpact;  // Общее влияние факторов в %
+    private List<Map<String, Object>> appliedFactors;  // Список примененных факторов
 }

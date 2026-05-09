@@ -52,6 +52,66 @@
           </small>
         </div>
 
+        <!-- Дополнительные факторы -->
+        <div class="form-group factors-group">
+          <label class="form__label">Дополнительные факторы (влияют на прогноз)</label>
+          <div class="factors-grid">
+            <label class="factor-item">
+              <input type="checkbox" v-model="factors.school" class="factor-checkbox">
+              <span class="factor-label">
+                <span class="factor-icon">🏫</span>
+                <span class="factor-text">Школа рядом (500м)</span>
+                <span class="factor-impact">+5%</span>
+              </span>
+            </label>
+
+            <label class="factor-item">
+              <input type="checkbox" v-model="factors.busStop" class="factor-checkbox">
+              <span class="factor-label">
+                <span class="factor-icon">🚏</span>
+                <span class="factor-text">Остановка рядом (300м)</span>
+                <span class="factor-impact">+4%</span>
+              </span>
+            </label>
+
+            <label class="factor-item">
+              <input type="checkbox" v-model="factors.park" class="factor-checkbox">
+              <span class="factor-label">
+                <span class="factor-icon">🌳</span>
+                <span class="factor-text">Парк рядом</span>
+                <span class="factor-impact">+3%</span>
+              </span>
+            </label>
+
+            <label class="factor-item">
+              <input type="checkbox" v-model="factors.newRoad" class="factor-checkbox">
+              <span class="factor-label">
+                <span class="factor-icon">🛣️</span>
+                <span class="factor-text">Новая дорога</span>
+                <span class="factor-impact">+4%</span>
+              </span>
+            </label>
+
+            <label class="factor-item">
+              <input type="checkbox" v-model="factors.mall" class="factor-checkbox">
+              <span class="factor-label">
+                <span class="factor-icon">🏬</span>
+                <span class="factor-text">ТЦ рядом</span>
+                <span class="factor-impact">+6%</span>
+              </span>
+            </label>
+
+            <label class="factor-item">
+              <input type="checkbox" v-model="factors.newBuilding" class="factor-checkbox">
+              <span class="factor-label">
+                <span class="factor-icon">🏗️</span>
+                <span class="factor-text">Новостройка рядом</span>
+                <span class="factor-impact">-2%</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
         <button 
           @click="getPrediction" 
           :disabled="!selectedDistrict || !selectedPropertyType || loading"
@@ -85,6 +145,28 @@
 
         <!-- График -->
         <PriceChart :predictions="prediction" />
+
+        <!-- Влияние факторов -->
+        <div v-if="prediction.factorsImpact && prediction.factorsImpact > 0" class="factors-impact-card">
+          <h3 class="impact-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#f39c12" stroke="#f39c12" stroke-width="2"/>
+            </svg>
+            Влияние выбранных факторов
+          </h3>
+          <div class="impact-content">
+            <div class="impact-summary">
+              <span class="impact-label">Общее влияние:</span>
+              <span class="impact-value">+{{ prediction.factorsImpact.toFixed(1) }}%</span>
+            </div>
+            <div class="applied-factors">
+              <div v-for="(factor, index) in prediction.appliedFactors" :key="index" class="applied-factor">
+                <span class="factor-name">{{ getFactorName(factor.name) }}</span>
+                <span class="factor-value">{{ factor.impact > 0 ? '+' : '' }}{{ factor.impact }}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="price-cards">
           <!-- Текущая цена -->
@@ -194,7 +276,15 @@ export default {
       prediction: null,
       loading: false,
       error: null,
-      serviceAvailable: true
+      serviceAvailable: true,
+      factors: {
+        school: false,
+        busStop: false,
+        park: false,
+        newRoad: false,
+        mall: false,
+        newBuilding: false
+      }
     };
   },
   computed: {
@@ -244,7 +334,8 @@ export default {
         const request = {
           district: this.selectedDistrict,
           propertyType: this.selectedPropertyType,
-          currentPricePerSqm: this.currentPrice || null
+          currentPricePerSqm: this.currentPrice || null,
+          factors: this.factors
         };
 
         this.prediction = await MLPredictionService.predictPrice(request);
@@ -266,6 +357,17 @@ export default {
       if (growth > 0) return 'growth-positive';
       if (growth < 0) return 'growth-negative';
       return 'growth-neutral';
+    },
+    getFactorName(factorKey) {
+      const names = {
+        school: '🏫 Школа рядом',
+        busStop: '🚏 Остановка рядом',
+        park: '🌳 Парк рядом',
+        newRoad: '🛣️ Новая дорога',
+        mall: '🏬 ТЦ рядом',
+        newBuilding: '🏗️ Новостройка рядом'
+      };
+      return names[factorKey] || factorKey;
     }
   }
 };
@@ -377,6 +479,151 @@ export default {
   margin-top: 6px;
   font-size: 0.85rem;
   color: #718096;
+}
+
+/* Факторы */
+.factors-group {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.factors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.factor-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.factor-item:hover {
+  border-color: #5468ff;
+  box-shadow: 0 2px 8px rgba(84, 104, 255, 0.1);
+}
+
+.factor-checkbox {
+  margin-right: 12px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.factor-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.factor-icon {
+  font-size: 1.2rem;
+}
+
+.factor-text {
+  flex: 1;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.factor-impact {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #48bb78;
+  background: #c6f6d5;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.factor-item:has(.factor-checkbox:checked) {
+  border-color: #5468ff;
+  background: #f0f4ff;
+}
+
+.factor-item:has(.factor-checkbox:checked) .factor-impact {
+  background: #5468ff;
+  color: white;
+}
+
+/* Карточка влияния факторов */
+.factors-impact-card {
+  background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #f39c12;
+  margin-bottom: 30px;
+}
+
+.impact-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+.impact-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.impact-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.impact-label {
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.impact-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #48bb78;
+}
+
+.applied-factors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.applied-factor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.factor-name {
+  color: #4a5568;
+}
+
+.factor-value {
+  font-weight: 600;
+  color: #48bb78;
 }
 
 /* Используем стиль кнопки из главной страницы */
