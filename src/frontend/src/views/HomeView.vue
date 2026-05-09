@@ -592,6 +592,9 @@ export default {
     watch: {
         active_type() {
             this.filter(1);
+        },
+        isDeleted() {
+            this.filter(1);
         }
     }
 }

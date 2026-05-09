@@ -10,9 +10,11 @@
   "dependencies": {
     "@zakerxa/vue-multiple-image-upload": "^1.0.8",
     "axios": "^1.4.0",
+    "chart.js": "^4.5.1",
     "core-js": "^3.8.3",
     "vue": "^3.2.13",
     "vue-awesome-paginate": "^1.1.46",
+    "vue-chartjs": "^5.3.3",
     "vue-easy-lightbox": "^1.16.0",
     "vue-multiselect": "^3.0.0-beta.2",
     "vue-router": "^4.2.4",

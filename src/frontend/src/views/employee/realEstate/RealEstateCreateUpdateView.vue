@@ -1,6 +1,12 @@
 <template>
     <div>
-        <div class="clcontainer">
+        <!-- Индикатор загрузки -->
+        <div class="page__loading" v-if="isLoading">
+            <div class="spinner"></div>
+            <p class="loading-text">Загрузка данных...</p>
+        </div>
+
+        <div class="clcontainer" v-if="!isLoading">
             <div class="type-selector-card" v-if="isCreate===true">
                 <h2 class="type-selector-title">Создание объекта недвижимости</h2>
                 <div class="type-selector-content">
@@ -33,6 +39,39 @@
 </template>
 
 <style scoped>
+.page__loading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  gap: 20px;
+  min-height: 400px;
+}
+
+.page__loading .spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.page__loading .loading-text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #666;
+  font-family: 'Poppins', sans-serif;
+}
+
 .type-selector-card {
     background-color: white;
     border-radius: 15px;
@@ -103,6 +142,7 @@ export default{
     data(){
         return {
             isCreate: true,
+            isLoading: false,
             type: null,
             id: null,
             types:[
@@ -141,6 +181,7 @@ export default{
         }
         if(this.$route.path.includes('/real-estate/update/')){
             this.isCreate = false;
+            this.isLoading = true;
             this.id = this.$route.params.id
             RealEstateService.getByIdSpec(this.id, this.$store.getters.getToken)
             .then(response => {
@@ -150,6 +191,9 @@ export default{
             .catch(error => {
                 this.$router.push('/not-found');
                 return;
+            })
+            .finally(() => {
+                this.isLoading = false;
             });
         }
     }

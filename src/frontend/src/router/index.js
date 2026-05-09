@@ -9,6 +9,7 @@ import HistoryChanges from '@/views/employee/HistoryChanges.vue';
 import MyOffersView from '../views/employee/realEstate/MyOffersView.vue';
 import PageNotFoundView from '@/views/PageNotFoundView.vue';
 import ApartmentComplexView from '@/views/employee/apartmentComplex/ApartmentComplexView.vue';
+import PricePredictionView from '@/views/PricePredictionView.vue';
 
 const routes = [
   {
@@ -64,6 +65,11 @@ const routes = [
     path: '/apartment-complex',
     name: 'apartment-complex',
     component: ApartmentComplexView
+  },
+  {
+    path: '/price-prediction',
+    name: 'price-prediction',
+    component: PricePredictionView
   }
 ];
 

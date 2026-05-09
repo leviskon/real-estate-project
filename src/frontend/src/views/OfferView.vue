@@ -1,14 +1,4 @@
 <template>
-    <!-- Кнопка назад -->
-    <div class="back__button__container" v-if="!isLoading">
-        <button class="back__button" @click="goBack">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Назад
-        </button>
-    </div>
-
     <!-- Индикатор загрузки -->
     <div class="offer__loading" v-if="isLoading">
         <div class="spinner"></div>
@@ -117,34 +107,27 @@
                 </div>
 
                 <div class="item__content__share">
-                    <a :href="'tel:' + realEstate.shortInfo.realtor.phone" class="button-80 call_button" role="button">
-                        <svg width="144" height="144" viewBox="0 0 144 144" fill="none" xmlns="http://www.w3.org/2000/svg" class="call_icon">
-                            <g clip-path="url(#clip0_314_14)">
-                            <path d="M46.3781 6.92119C44.2125 1.68994 38.5031 -1.09444 33.0469 0.396185L8.29688 7.14619C3.40313 8.49619 0 12.9399 0 18.0024C0 87.5837 56.4188 144.002 126 144.002C131.062 144.002 135.506 140.599 136.856 135.706L143.606 110.956C145.097 105.499 142.312 99.7899 137.081 97.6243L110.081 86.3743C105.497 84.4618 100.181 85.7837 97.0594 89.6368L85.6969 103.502C65.8969 94.1368 49.8656 78.1056 40.5 58.3056L54.3656 46.9712C58.2188 43.8212 59.5406 38.5337 57.6281 33.9493L46.3781 6.94931V6.92119Z"/>
-                            </g>
-                            <defs>
-                            <clipPath id="clip0_314_14">
-                            <rect width="144" height="144" fill="white"/>
-                            </clipPath>
-                            </defs>
+                    <a :href="'tel:' + realEstate.shortInfo.realtor.phone" class="contact__button call__button" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon">
+                            <path d="M7.72974 3.11518C7.40349 1.28165 5.73052 0.0183105 3.83974 0.351561L1.38307 0.857228C0.567407 1.01606 0 1.72356 0 2.55523C0 14.5969 9.40307 24 21.4447 24C22.2764 24 22.9839 23.4326 23.1427 22.6169L23.6484 20.1603C23.9816 18.2695 22.7183 16.5965 20.8847 16.2703L18.3472 15.8295C16.7495 15.5436 15.1364 16.2973 14.3431 17.6728L14.2828 17.7836C10.9828 15.6895 8.31057 13.0176 6.21641 9.71773L6.32724 9.65731C7.70307 8.86398 8.45641 7.25065 8.17057 5.65315L7.72974 3.11565V3.11518Z" fill="currentColor"/>
                         </svg>
-                        Позвонить
-                    </a>
-                    <a :href="`https://api.whatsapp.com/send?phone=${realEstate.shortInfo.realtor.phone}&text=Здравствуйте, меня интересует ${realEstate.shortInfo.info}, id: ${realEstate.id} ${baseUrl}/offer/${realEstate.id}`" class="button-80 whats_app_button" role="button">
-                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="whats_app_icon">
-                            <path d="M41.3159 31.0191C42.4137 31.0485 43.6307 31.1079 44.7887 33.6782C45.5565 35.3892 46.85 38.5392 47.9037 41.1052C48.7236 43.102 49.3983 44.7451 49.5671 45.0814C49.9529 45.8494 50.1904 46.7356 49.6858 47.7693C49.6263 47.8913 49.5702 48.0079 49.5161 48.1202C49.1113 48.9602 48.8233 49.5579 48.1426 50.3396C47.8628 50.6609 47.5712 51.0131 47.2808 51.3642C46.7699 51.9815 46.2624 52.5948 45.8273 53.0281C45.0557 53.7956 44.254 54.6235 45.1444 56.1594C46.0353 57.6954 49.1517 62.7472 53.7523 66.8241C58.6983 71.2274 62.9992 73.083 65.1732 74.0211C65.5953 74.2032 65.9372 74.3507 66.1881 74.4756C67.7319 75.2436 68.6518 75.1254 69.5421 74.0916C70.433 73.0573 73.4006 69.6008 74.4398 68.0648C75.4489 66.5288 76.4876 66.7652 77.9125 67.2968C79.337 67.8284 86.9353 71.5507 88.4785 72.3187C88.7836 72.4706 89.0689 72.6074 89.3334 72.7343C90.4072 73.2492 91.1371 73.5992 91.4467 74.121C91.8325 74.7708 91.8325 77.8433 90.5563 81.4474C89.2506 85.0515 82.958 88.5079 80.1086 88.7737C79.8388 88.7992 79.5704 88.8316 79.294 88.8651C76.6828 89.1809 73.368 89.5819 61.558 84.9333C47.0057 79.2107 37.3996 65.0124 35.4574 62.1418C35.3041 61.9152 35.1986 61.7592 35.1421 61.6835L35.1092 61.6395C34.2256 60.4572 28.8199 53.224 28.8199 45.7611C28.8199 38.6209 32.3373 34.9036 33.9416 33.208C34.0433 33.1006 34.1373 33.0012 34.2222 32.9097C35.6466 31.3737 37.3091 30.9897 38.3478 30.9897C39.3869 30.9897 40.4256 30.9897 41.3159 31.0191Z"/>
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M1.10533 115.989C0.614425 117.77 2.23736 119.415 4.02565 118.948L31.6697 111.728C40.3958 116.454 50.2202 118.965 60.2231 118.965H60.2526C93.1685 118.965 120 92.2889 120 59.4976C120 43.6041 113.796 28.6556 102.518 17.4295C91.2395 6.20379 76.2504 0 60.2521 0C27.3367 0 0.504887 26.6763 0.504887 59.4681C0.501146 69.9 3.25465 80.1492 8.48899 89.187L1.10533 115.989ZM17.1657 91.5774C17.8067 89.2509 17.4865 86.7646 16.2771 84.6764C11.8362 77.0086 9.50171 68.3129 9.50489 59.4681C9.50489 31.6895 32.2645 9 60.2521 9C73.8715 9 86.5777 14.2619 96.169 23.8083C105.749 33.3442 111 45.9966 111 59.4976C111 87.2756 88.2408 109.965 60.2526 109.965H60.2231C51.7239 109.965 43.372 107.831 35.9562 103.814C33.9491 102.727 31.6038 102.443 29.3952 103.02L12.8208 107.349L17.1657 91.5774Z"/>
-                        </svg>
-                        Написать
+                        <span>Позвонить</span>
                     </a>
                     
-                    <a style="cursor: pointer;" @click="share(realEstate.id, realEstate.shortInfo.info, realEstate.price, realEstate.shortInfo.realtor.phone)" class="button-80 share_button" role="button">
-                        <svg width="92" height="94" viewBox="0 0 92 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="share_icon">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M56.6875 16.125C56.6875 7.5991 63.5991 0.6875 72.125 0.6875C80.6509 0.6875 87.5625 7.5991 87.5625 16.125C87.5625 24.6509 80.6509 31.5625 72.125 31.5625C67.5668 31.5625 63.47 29.5869 60.6441 26.4453L47.7369 33.4856L33.2945 41.7385C34.5787 43.9904 35.3125 46.597 35.3125 49.375C35.3125 50.7827 35.1241 52.1463 34.7711 53.4421L60.6441 67.5547C63.47 64.4131 67.5668 62.4375 72.125 62.4375C80.6509 62.4375 87.5625 69.3491 87.5625 77.875C87.5625 86.4009 80.6509 93.3125 72.125 93.3125C63.5991 93.3125 56.6875 86.4009 56.6875 77.875C56.6875 76.4673 56.8759 75.1036 57.2289 73.8078L31.3559 59.6953C28.5301 62.8369 24.4332 64.8125 19.875 64.8125C11.3491 64.8125 4.4375 57.9009 4.4375 49.375C4.4375 40.8491 11.3491 33.9375 19.875 33.9375C22.9657 33.9375 25.8443 34.8458 28.2584 36.41L44.2632 27.2644L57.2289 20.1922C56.8759 18.8964 56.6875 17.5327 56.6875 16.125ZM72.125 7.8125C67.5341 7.8125 63.8125 11.5341 63.8125 16.125C63.8125 20.7159 67.5341 24.4375 72.125 24.4375C76.7159 24.4375 80.4375 20.7159 80.4375 16.125C80.4375 11.5341 76.7159 7.8125 72.125 7.8125ZM19.875 41.0625C15.2841 41.0625 11.5625 44.7841 11.5625 49.375C11.5625 53.9659 15.2841 57.6875 19.875 57.6875C24.4659 57.6875 28.1875 53.9659 28.1875 49.375C28.1875 44.7841 24.4659 41.0625 19.875 41.0625ZM63.8125 77.875C63.8125 73.2841 67.5341 69.5625 72.125 69.5625C76.7159 69.5625 80.4375 73.2841 80.4375 77.875C80.4375 82.4659 76.7159 86.1875 72.125 86.1875C67.5341 86.1875 63.8125 82.4659 63.8125 77.875Z"/>
+                    <a :href="`https://api.whatsapp.com/send?phone=${realEstate.shortInfo.realtor.phone}&text=Здравствуйте, меня интересует ${realEstate.shortInfo.info}, id: ${realEstate.id} ${baseUrl}/offer/${realEstate.id}`" class="contact__button whatsapp__button" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon">
+                            <path d="M8.88583 7.16985C9.06879 7.17475 9.27163 7.18465 9.46461 7.61303C9.59259 7.89821 9.80817 8.42321 9.98378 8.85087C10.1204 9.18366 10.2329 9.45751 10.261 9.51356C10.3253 9.64156 10.3649 9.78926 10.2808 9.96156C10.2709 9.98188 10.2615 10.0013 10.2525 10.02C10.1851 10.16 10.137 10.2597 10.0236 10.3899C9.97696 10.4435 9.92837 10.5022 9.87996 10.5607C9.79482 10.6636 9.71023 10.7658 9.63772 10.838C9.50912 10.9659 9.37551 11.1039 9.5239 11.3599C9.67238 11.6159 10.1918 12.4579 10.9586 13.1373C11.7829 13.8712 12.4997 14.1805 12.862 14.3368C12.9324 14.3672 12.9894 14.3918 13.0312 14.4126C13.2885 14.5406 13.4418 14.5209 13.5902 14.3486C13.7387 14.1762 14.2333 13.6001 14.4065 13.3441C14.5747 13.0881 14.7478 13.1275 14.9853 13.2161C15.2227 13.3047 16.4891 13.9251 16.7463 14.0531C16.7971 14.0784 16.8447 14.1012 16.8887 14.1224C17.0677 14.2082 17.1894 14.2665 17.2409 14.3535C17.3052 14.4618 17.3052 14.9739 17.0926 15.5746C16.8749 16.1752 15.8262 16.7513 15.3513 16.7956C15.3063 16.7999 15.2616 16.8053 15.2155 16.8108C14.7803 16.8635 14.2278 16.9303 12.2595 16.1555C9.83412 15.2018 8.2331 12.8354 7.90941 12.357C7.88386 12.3192 7.86626 12.2932 7.85685 12.2806L7.85138 12.2733C7.70411 12.0762 6.80316 10.8707 6.80316 9.62685C6.80316 8.43682 7.38938 7.81726 7.65677 7.53467C7.67372 7.51676 7.68938 7.50021 7.70354 7.48494C7.94094 7.22895 8.21802 7.16495 8.39113 7.16495C8.56433 7.16495 8.73744 7.16495 8.88583 7.16985Z" fill="currentColor"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.18406 21.3314C2.10224 21.6284 2.37273 21.9025 2.67078 21.8247L7.27812 20.6213C8.73247 21.409 10.3699 21.8275 12.037 21.8275H12.0419C17.5279 21.8275 21.9999 17.3815 21.9999 11.9163C21.9999 9.26735 20.9659 6.77594 19.0862 4.90491C17.2064 3.03397 14.7082 2 12.0419 2C6.55595 2 2.08399 6.44605 2.08399 11.9114C2.08336 13.65 2.54228 15.3582 3.41467 16.8645L2.18406 21.3314ZM4.86079 17.2629C4.96761 16.8752 4.91425 16.4608 4.71269 16.1127C3.97253 14.8348 3.58346 13.3855 3.58399 11.9114C3.58399 7.28158 7.37725 3.5 12.0419 3.5C14.3118 3.5 16.4294 4.37698 18.028 5.96805C19.6247 7.55737 20.4999 9.66611 20.4999 11.9163C20.4999 16.5459 16.7066 20.3275 12.0419 20.3275H12.037C10.6205 20.3275 9.22851 19.9718 7.99254 19.3023C7.65802 19.1211 7.26714 19.0738 6.89904 19.17L4.13664 19.8915L4.86079 17.2629Z" fill="currentColor"/>
                         </svg>
+                        <span>Написать</span>
                     </a>
-
-
+                    
+                    <button @click="share(realEstate.id, realEstate.shortInfo.info, realEstate.price, realEstate.shortInfo.realtor.phone)" class="contact__button share__button" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M14.25 5.5C14.25 3.70507 15.7051 2.25 17.5 2.25C19.2949 2.25 20.75 3.70507 20.75 5.5C20.75 7.29493 19.2949 8.75 17.5 8.75C16.5404 8.75 15.6779 8.33409 15.083 7.6727L12.3657 9.15487L9.32515 10.8923C9.59552 11.3664 9.75 11.9152 9.75 12.5C9.75 12.7963 9.71034 13.0834 9.63603 13.3562L15.083 16.3273C15.6779 15.6659 16.5404 15.25 17.5 15.25C19.2949 15.25 20.75 16.7051 20.75 18.5C20.75 20.2949 19.2949 21.75 17.5 21.75C15.7051 21.75 14.25 20.2949 14.25 18.5C14.25 18.2036 14.2897 17.9166 14.364 17.6438L8.91704 14.6727C8.32212 15.3341 7.45963 15.75 6.5 15.75C4.70507 15.75 3.25 14.2949 3.25 12.5C3.25 10.7051 4.70507 9.25 6.5 9.25C7.15068 9.25 7.7567 9.44122 8.26492 9.77052L11.6343 7.84514L14.364 6.35625C14.2897 6.08344 14.25 5.79635 14.25 5.5ZM17.5 3.75C16.5335 3.75 15.75 4.5335 15.75 5.5C15.75 6.4665 16.5335 7.25 17.5 7.25C18.4665 7.25 19.25 6.4665 19.25 5.5C19.25 4.5335 18.4665 3.75 17.5 3.75ZM6.5 10.75C5.5335 10.75 4.75 11.5335 4.75 12.5C4.75 13.4665 5.5335 14.25 6.5 14.25C7.4665 14.25 8.25 13.4665 8.25 12.5C8.25 11.5335 7.4665 10.75 6.5 10.75ZM15.75 18.5C15.75 17.5335 16.5335 16.75 17.5 16.75C18.4665 16.75 19.25 17.5335 19.25 18.5C19.25 19.4665 18.4665 20.25 17.5 20.25C16.5335 20.25 15.75 19.4665 15.75 18.5Z" fill="currentColor"/>
+                        </svg>
+                        <span>Поделиться</span>
+                    </button>
                 </div>
 
                 <h2 class="item__title">О недвижимости</h2>
@@ -296,9 +279,6 @@ export default {
     }
   },
   methods:{
-    goBack() {
-        this.$router.go(-1);
-    },
     close(){
         this.isShowModal = false;
     },
@@ -391,40 +371,6 @@ export default {
 </script>
 
 <style>
-.back__button__container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.back__button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #fff;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 10px 20px;
-  font-family: 'Calibri', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: #333;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.back__button:hover {
-  background-color: #f5f5f5;
-  border-color: #3498db;
-  color: #3498db;
-  transform: translateX(-5px);
-}
-
-.back__button svg {
-  width: 20px;
-  height: 20px;
-}
-
 .offer__loading {
   width: 100%;
   display: flex;
@@ -494,6 +440,103 @@ export default {
 }
 
 
+/* Стили для кнопок контактов */
+.item__content__share {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.contact__button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  font-family: 'Calibri', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact__button .button__icon {
+  width: 32px;
+  height: 32px;
+  transition: all 0.3s ease;
+}
+
+.contact__button span {
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Кнопка "Позвонить" */
+.call__button {
+  border-color: #0468ff;
+  color: #0468ff;
+}
+
+.call__button:hover {
+  background-color: #0468ff;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(4, 104, 255, 0.3);
+}
+
+/* Кнопка "WhatsApp" */
+.whatsapp__button {
+  border-color: #25D366;
+  color: #25D366;
+}
+
+.whatsapp__button:hover {
+  background-color: #25D366;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+/* Кнопка "Поделиться" */
+.share__button {
+  border-color: #ff9900;
+  color: #ff9900;
+}
+
+.share__button:hover {
+  background: linear-gradient(135deg, #ff9900 0%, #ff7426 100%);
+  border-color: #ff9900;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+  .item__content__share {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .contact__button {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 14px 16px;
+  }
+  
+  .contact__button .button__icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
 /* CSS */
 .button-80 {
   background: #fff;
@@ -524,49 +567,10 @@ export default {
 }
 
 
-.button-80.share_button {
-  border-radius: 5px;
-  margin-left: auto;
-}
-
-.button-80:not(:disabled):hover {
-  transform: scale(1.05);
-  background-color: #0468ff;
-  color: #f1f1f1;
-}
-
-.button-80.whats_app_button:not(:disabled):hover {
-  transform: scale(1.05);
-  background-color: #25D366;
-  color: #f1f1f1;
-}
-
-.button-80.share_button:not(:disabled):hover {
-  transform: scale(1.05);
-  background-image: linear-gradient(92.83deg, #ff9900 0, #ff7426 100%);
-  color: #f1f1f1;
-}
-
 .button-80.redact_button:not(:disabled):hover {
   transform: scale(1.05);
   background-image: linear-gradient(92.83deg, #ff9900 0, #ff7426 100%);
   color: #f1f1f1;
-}
-
-.button-80:not(:disabled):hover .call_icon {
-  fill: #f1f1f1;
-}
-
-.button-80:not(:disabled):hover .whats_app_icon {
-  fill: #f1f1f1;
-}
-
-.button-80:not(:disabled):hover .share_icon {
-  fill: #f1f1f1;
-}
-
-.button-80:not(:disabled):hover:active {
-  transform: scale(1.05) translateY(.125rem);
 }
 
 .button-80:focus {

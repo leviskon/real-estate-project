@@ -21,6 +21,12 @@
                   <div :class="$router.currentRoute.value.path == '/'?'menu__link__active':'menu__link__underline'"></div>
                 </router-link>
               </li>
+              <li>
+                <router-link to="/price-prediction" class="menu__link" >
+                  Прогноз цен
+                  <div :class="$router.currentRoute.value.path == '/price-prediction'?'menu__link__active':'menu__link__underline'"></div>
+                </router-link>
+              </li>
               <li v-if="this.$store.getters.getRole && this.$store.getters.getRole !== 'ADMIN'">
                 <router-link to="/my-offers" class="menu__link" >
                   Мои недвижимости
