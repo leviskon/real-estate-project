@@ -625,33 +625,8 @@ public class RealEstateServiceImpl implements RealEstateService {
     ) {
         Pageable pageable = PageRequest.of(page, 9);
 
-        List<Long> realEstateIds = new ArrayList<>();
-        if (search == null){
-            realEstateIds.add(0L);
-        }
-        else {
-            if (search.isEmpty()){
-                realEstateIds.add(0L);
-            }
-            else{
-                String[] searchValues;
-                if (search.contains(",")){
-                    searchValues = search.split(",");
-                    if (searchValues.length > 1){
-                        for(String value : searchValues){
-                            addRealEstateIdToList(realEstateIds, value);
-                        }
-                    }
-                    else{
-                        addRealEstateIdToList(realEstateIds, search);
-                    }
-                }
-                else {
-                    addRealEstateIdToList(realEstateIds, search);
-                }
-
-            }
-        }
+        // Упрощенная логика: если search пустой - null, иначе используем как есть
+        String searchText = (search == null || search.trim().isEmpty()) ? null : search.trim();
 
         if (subDistricts == null){
             subDistricts = new ArrayList<>();
@@ -731,15 +706,17 @@ public class RealEstateServiceImpl implements RealEstateService {
         return sendResponse(
                 type, dealType, subDistricts, minPrice, maxPrice, series,
                 apartmentComplexes, roomsAmount, commercialRealEstateTypes, realEstateStates,
-                minArea, maxArea, minPlotArea, maxPlotArea, isDeleted, columnName, realEstateIds, pageable, isUserLogin, isDesc, getRealtorId(isUserLogin, realtorId)
+                minArea, maxArea, minPlotArea, maxPlotArea, isDeleted, columnName, searchText, pageable, isUserLogin, isDesc, getRealtorId(isUserLogin, realtorId)
         );
     }
 
-    private void addRealEstateIdToList(List<Long> realEstateIds, String value){
+    private boolean addRealEstateIdToList(List<Long> realEstateIds, String value){
         try {
             realEstateIds.add(Long.valueOf(value.trim()));
+            return true;
         }
         catch (Exception e){
+            return false;
         }
     }
 
@@ -801,7 +778,7 @@ public class RealEstateServiceImpl implements RealEstateService {
             Float maxPlotArea,
             Boolean isDeleted,
             String columnName,
-            List<Long> keyWords,
+            String searchText,
             Pageable pageable,
             Boolean isUserLogin,
             boolean isDesc,
@@ -830,7 +807,7 @@ public class RealEstateServiceImpl implements RealEstateService {
                             type, dealType, subDistricts, minPrice, maxPrice,
                             series, apartmentComplexes, roomsAmount, commercialRealEstateTypes,
                             realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea,
-                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, keyWords, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
+                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, searchText, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
                     );
                 case "HOUSE", "PLOT":
                     if (!series.isEmpty()) {
@@ -865,7 +842,7 @@ public class RealEstateServiceImpl implements RealEstateService {
                             type, dealType, subDistricts, minPrice, maxPrice,
                             series, apartmentComplexes, roomsAmount, commercialRealEstateTypes,
                             realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea,
-                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, keyWords, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
+                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, searchText, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
                     );
                 case "COMMERCIAL":
                     if (!series.isEmpty()) {
@@ -890,14 +867,14 @@ public class RealEstateServiceImpl implements RealEstateService {
                             type, dealType, subDistricts, minPrice, maxPrice,
                             series, apartmentComplexes, roomsAmount, commercialRealEstateTypes,
                             realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea,
-                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, keyWords, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
+                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, searchText, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
                     );
                 default:
                     return getDefaultResponse(
                             dealType, subDistricts, minPrice, maxPrice,
                             series, apartmentComplexes, roomsAmount, commercialRealEstateTypes,
                             realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea,
-                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, keyWords, pageable, isUserLogin, isDesc, getRealtorId(isUserLogin, realtorId)
+                            getIsDeletedOfUser(isUserLogin, isDeleted), columnName, searchText, pageable, isUserLogin, isDesc, getRealtorId(isUserLogin, realtorId)
                     );
             }
         }
@@ -906,7 +883,7 @@ public class RealEstateServiceImpl implements RealEstateService {
                     dealType, subDistricts, minPrice, maxPrice,
                     series, apartmentComplexes, roomsAmount, commercialRealEstateTypes,
                     realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea,
-                    getIsDeletedOfUser(isUserLogin, isDeleted), columnName, keyWords, pageable, isUserLogin, isDesc, getRealtorId(isUserLogin, realtorId)
+                    getIsDeletedOfUser(isUserLogin, isDeleted), columnName, searchText, pageable, isUserLogin, isDesc, getRealtorId(isUserLogin, realtorId)
             );
         }
     }
@@ -926,7 +903,7 @@ public class RealEstateServiceImpl implements RealEstateService {
             Float maxPlotArea,
             Boolean isDeleted,
             String columnName,
-            List<Long> keyWords,
+            String searchText,
             Pageable pageable,
             Boolean isUserLogin,
             boolean isDesc,
@@ -980,7 +957,7 @@ public class RealEstateServiceImpl implements RealEstateService {
                 null, dealType, subDistricts, minPrice, maxPrice,
                 series, apartmentComplexes, roomsAmount, commercialRealEstateTypes,
                 realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea,
-                getIsDeletedOfUser(isUserLogin, isDeleted), columnName, keyWords, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
+                getIsDeletedOfUser(isUserLogin, isDeleted), columnName, searchText, pageable, isDesc, getRealtorId(isUserLogin, realtorId)
         );
     }
 
@@ -1020,7 +997,7 @@ public class RealEstateServiceImpl implements RealEstateService {
             Float maxPlotArea,
             Boolean isDeleted,
             String columnName,
-            List<Long> keyWords,
+            String searchText,
             Pageable pageable,
             boolean isDesc,
             Long realtorId
@@ -1028,13 +1005,13 @@ public class RealEstateServiceImpl implements RealEstateService {
         if (isDesc){
             return makeResponse(realEstateRepository.findAllByFilteringDesc(
                     type, dealType, subDistricts, minPrice, maxPrice, series, apartmentComplexes,
-                    commercialRealEstateTypes, roomsAmount, realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea, keyWords, isDeleted, columnName, realtorId, pageable
+                    commercialRealEstateTypes, roomsAmount, realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea, searchText, isDeleted, columnName, realtorId, pageable
             ));
         }
         else {
             return makeResponse(realEstateRepository.findAllByFilteringAsc(
                     type, dealType, subDistricts, minPrice, maxPrice, series, apartmentComplexes,
-                    commercialRealEstateTypes, roomsAmount, realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea, keyWords, isDeleted, columnName, realtorId, pageable
+                    commercialRealEstateTypes, roomsAmount, realEstateStates, minArea, maxArea, minPlotArea, maxPlotArea, searchText, isDeleted, columnName, realtorId, pageable
             ));
         }
     }

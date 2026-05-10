@@ -19,17 +19,37 @@
                     <span class="omrs-input-label">Email</span>
                 </label>
 			</div>
-            <div class="omrs-input-group">
+            <div class="omrs-input-group password-field">
                 <label class="omrs-input-underlined">
-                    <input type="password" v-model="user.password" required>
+                    <input :type="showPassword ? 'text' : 'password'" v-model="user.password" required>
                     <span class="omrs-input-label">Пароль</span>
                 </label>
+                <button type="button" class="eye-icon" @click="togglePasswordVisibility" :title="showPassword ? 'Скрыть пароль' : 'Показать пароль'">
+                    <svg v-if="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                </button>
 			</div>
-            <div class="omrs-input-group">
+            <div class="omrs-input-group password-field">
                 <label class="omrs-input-underlined">
-                    <input type="password" v-model="user.repeatPassword" required>
+                    <input :type="showRepeatPassword ? 'text' : 'password'" v-model="user.repeatPassword" required>
                     <span class="omrs-input-label">Повторите пароль</span>
                 </label>
+                <button type="button" class="eye-icon" @click="toggleRepeatPasswordVisibility" :title="showRepeatPassword ? 'Скрыть пароль' : 'Показать пароль'">
+                    <svg v-if="!showRepeatPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                </button>
 			</div>
             <div class="omrs-input-group">
                 <label class="omrs-input-underlined">
@@ -160,6 +180,34 @@ option:checked{
     }
 }
 
+.password-field {
+    position: relative;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: color 0.2s;
+}
+
+.eye-icon:hover {
+    color: #333;
+}
+
+.eye-icon:focus {
+    outline: none;
+}
+
 </style>
 
 <script>
@@ -176,6 +224,8 @@ export default {
                 phoneNumber: "",
                 role: ""
             },
+            showPassword: false,
+            showRepeatPassword: false
         };
     },
     methods: {
@@ -191,6 +241,12 @@ export default {
             .catch(error => {
                 alert(error.response.data);
             })
+        },
+        togglePasswordVisibility() {
+            this.showPassword = !this.showPassword;
+        },
+        toggleRepeatPasswordVisibility() {
+            this.showRepeatPassword = !this.showRepeatPassword;
         }
     }
 }

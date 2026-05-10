@@ -471,7 +471,10 @@ export default {
 
         },
         updateSlider() {
-            this.$refs.slider.setValue(this.prices);
+            // Проверяем существование слайдера перед обновлением
+            if (this.$refs.slider && this.$refs.slider.setValue) {
+                this.$refs.slider.setValue(this.prices);
+            }
         },
         openInNewPage(id) {
             window.open(this.$router.resolve({path: `/offer/${ id }`}).href, '_blank');
